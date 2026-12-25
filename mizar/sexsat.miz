@@ -1,0 +1,184 @@
+:: Sex as a Saturated Phenomenon
+::  A Mizar companion to the Python version (sex_saturation.py)
+::
+:: Premises stand under "provided"; the thesis follows the colon.
+:: Mizar checks that each thesis follows from its premises.
+:: It does not check that the premises are true.
+:: Step labels (Q1, K1, R1, M1, S1, ...) match the Python version.
+
+environ
+
+begin
+
+:: ------------------------------------------------------------------
+:: 1. QUANTITY: Unforeseeability
+::
+::  AnticipationExhaustsSex[]:
+::      Conceptual anticipation exhausts sex according to quantity.
+::  PubertyFullyAnticipatable[]:
+::      Puberty's lived givenness is fully anticipatable.
+::  Unforeseeable[]:
+::      Sex as lived embodiment is unforeseeable according to quantity.
+::
+::  Q1  Conceptual assumption: a proposed consequence of exhaustive
+::      anticipation.
+::  Q2  Phenomenological claim: the lived arrival of puberty can exceed
+::      what is anticipated.
+::  Q4  Interpretive bridge: the essay must justify this reading of
+::      Marion's category of quantity.
+:: ------------------------------------------------------------------
+
+scheme Quantity { AnticipationExhaustsSex[], PubertyFullyAnticipatable[],
+    Unforeseeable[] }:
+  Unforeseeable[]
+provided
+Q1: AnticipationExhaustsSex[] implies PubertyFullyAnticipatable[] and
+Q2: not PubertyFullyAnticipatable[] and
+Q4: not AnticipationExhaustsSex[] implies Unforeseeable[]
+proof
+  Q3: not AnticipationExhaustsSex[] by Q1, Q2;  :: modus tollens
+  thus Q5: Unforeseeable[] by Q4, Q3;  :: modus ponens
+end;
+
+:: ------------------------------------------------------------------
+:: 2. QUALITY: Unbearability
+::
+::  AccountsExhaustSex[]:
+::      Conceptual and quantitative accounts exhaust sex according to
+::      quality.
+::  MeasuringExhaustsShame[]:
+::      Measuring the bodily event exhausts the lived intensity of shame
+::      and blushing.
+::  Unbearable[]:
+::      Sex as lived embodiment is unbearable according to quality.
+::
+::  K1  Conceptual assumption about what an exhaustive account would
+::      entail.
+::  K2  Phenomenological claim: measurement does not exhaust lived
+::      experience; the Galenic account of heat is historical context,
+::      not proof of this claim.
+::  K4  Interpretive bridge: non-exhaustion must be defended as
+::      Marionian excess, not simply a measurement limitation.
+:: ------------------------------------------------------------------
+
+scheme Quality { AccountsExhaustSex[], MeasuringExhaustsShame[],
+    Unbearable[] }:
+  Unbearable[]
+provided
+K1: AccountsExhaustSex[] implies MeasuringExhaustsShame[] and
+K2: not MeasuringExhaustsShame[] and
+K4: not AccountsExhaustSex[] implies Unbearable[]
+proof
+  K3: not AccountsExhaustSex[] by K1, K2;  :: modus tollens
+  thus K5: Unbearable[] by K4, K3;  :: modus ponens
+end;
+
+:: ------------------------------------------------------------------
+:: 3. RELATION: Absoluteness
+::
+::  RelationsConstituteFlesh[]:
+::      External relations exhaustively constitute sex as lived flesh.
+::  RelationsExhaustGivenness[]:
+::      A complete account of external relations exhausts first-person
+::      givenness.
+::  Absolute[]:
+::      Sex as lived flesh is absolute according to relation.
+::
+::  R1  The essay's conditional concerning external relational
+::      determination.
+::  R2  Phenomenological claim: auto-affection and feeling give the
+::      subject to itself.
+::  R4  Interpretive bridge: defend why this excess warrants
+::      absoluteness in Marion's sense.
+:: ------------------------------------------------------------------
+
+scheme Relation { RelationsConstituteFlesh[], RelationsExhaustGivenness[],
+    Absolute[] }:
+  Absolute[]
+provided
+R1: RelationsConstituteFlesh[] implies RelationsExhaustGivenness[] and
+R2: not RelationsExhaustGivenness[] and
+R4: not RelationsConstituteFlesh[] implies Absolute[]
+proof
+  R3: not RelationsConstituteFlesh[] by R1, R2;  :: modus tollens
+  thus R5: Absolute[] by R4, R3;  :: modus ponens
+end;
+
+:: ------------------------------------------------------------------
+:: 4. MODALITY: Irregardability
+::
+::  GazeConstitutesSubject[]:
+::      The observer's gaze exhaustively constitutes the sexed subject.
+::  SubjectWithinGazeConditions[]:
+::      The sexed subject remains within the observer's conditions of
+::      intelligibility.
+::  Irregardable[]:
+::      The sexed subject is irregardable according to modality.
+::
+::  M1  The essay's conditional concerning constitution by the gaze.
+::  M2  Phenomenological claim: an encounter can overturn those
+::      conditions; the essay considers encounters between women under
+::      patriarchal norms.
+::  M4  Interpretive bridge: defend the reversal of the gaze and the
+::      connection to the icon.
+:: ------------------------------------------------------------------
+
+scheme Modality { GazeConstitutesSubject[], SubjectWithinGazeConditions[],
+    Irregardable[] }:
+  Irregardable[]
+provided
+M1: GazeConstitutesSubject[] implies SubjectWithinGazeConditions[] and
+M2: not SubjectWithinGazeConditions[] and
+M4: not GazeConstitutesSubject[] implies Irregardable[]
+proof
+  M3: not GazeConstitutesSubject[] by M1, M2;  :: modus tollens
+  thus M5: Irregardable[] by M4, M3;  :: modus ponens
+end;
+
+:: ------------------------------------------------------------------
+:: 5. SATURATION: Bringing the categories together
+::
+::  Saturated[]:
+::      Sex as lived embodiment is a saturated phenomenon.
+::
+::  S6  Framework assumption: for the essay's interpretation of Marion,
+::      these four conditions jointly suffice for saturation of the
+::      same phenomenon.
+::
+::  All thirteen premises are listed, so nothing is assumed silently.
+:: ------------------------------------------------------------------
+
+scheme Saturation { AnticipationExhaustsSex[], PubertyFullyAnticipatable[],
+    Unforeseeable[],
+    AccountsExhaustSex[], MeasuringExhaustsShame[],
+    Unbearable[],
+    RelationsConstituteFlesh[], RelationsExhaustGivenness[],
+    Absolute[],
+    GazeConstitutesSubject[], SubjectWithinGazeConditions[],
+    Irregardable[],
+    Saturated[] }:
+  Saturated[]
+provided
+Q1: AnticipationExhaustsSex[] implies PubertyFullyAnticipatable[] and
+Q2: not PubertyFullyAnticipatable[] and
+Q4: not AnticipationExhaustsSex[] implies Unforeseeable[] and
+K1: AccountsExhaustSex[] implies MeasuringExhaustsShame[] and
+K2: not MeasuringExhaustsShame[] and
+K4: not AccountsExhaustSex[] implies Unbearable[] and
+R1: RelationsConstituteFlesh[] implies RelationsExhaustGivenness[] and
+R2: not RelationsExhaustGivenness[] and
+R4: not RelationsConstituteFlesh[] implies Absolute[] and
+M1: GazeConstitutesSubject[] implies SubjectWithinGazeConditions[] and
+M2: not SubjectWithinGazeConditions[] and
+M4: not GazeConstitutesSubject[] implies Irregardable[] and
+S6: Unforeseeable[] & Unbearable[] & Absolute[] & Irregardable[]
+    implies Saturated[]
+proof
+  S1: Unforeseeable[] from Quantity(Q1, Q2, Q4);
+  S2: Unbearable[] from Quality(K1, K2, K4);
+  S3: Absolute[] from Relation(R1, R2, R4);
+  S4: Irregardable[] from Modality(M1, M2, M4);
+  S5: Unforeseeable[] & Unbearable[] & Absolute[] & Irregardable[]
+    by S1, S2, S3, S4;  :: conjunction
+  thus S7: Saturated[] by S6, S5;  :: modus ponens
+end;
