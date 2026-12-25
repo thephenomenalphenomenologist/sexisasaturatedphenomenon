@@ -78,11 +78,17 @@ Validity is conditional on the listed premises. The checker does not establish t
 - **S2** — Sex as lived embodiment is unbearable according to quality. [theorem by QUALITY: Unbearability]
 - **S3** — Sex as lived flesh is absolute according to relation. [theorem by RELATION: Absoluteness]
 - **S4** — The sexed subject is irregardable according to modality. [theorem by MODALITY: Irregardability]
-- **S5** — (Sex as lived embodiment is unforeseeable according to quantity.) AND (Sex as lived embodiment is unbearable according to quality.) AND (Sex as lived flesh is absolute according to relation.) AND (The sexed subject is irregardable according to modality.) [Conj by S1, S2, S3, S4]
-- **S6** — ((Sex as lived embodiment is unforeseeable according to quantity.) AND (Sex as lived embodiment is unbearable according to quality.) AND (Sex as lived flesh is absolute according to relation.) AND (The sexed subject is irregardable according to modality.)) -> (Sex as lived embodiment is a saturated phenomenon.) [premise]
+- **I1** — Sex as lived flesh is the same phenomenon as sex as lived embodiment. [premise]
+  - Identity assumption: defend that lived flesh and lived embodiment name one phenomenon, so that what holds of sex under one description holds under the other.
+- **I2** — The sexed subject is the same phenomenon as sex as lived embodiment. [premise]
+  - Identity assumption: defend that the sexed subject who is encountered and sex as lived embodiment are one phenomenon, not a person and an aspect of that person.
+- **S3a** — Sex as lived embodiment is absolute according to relation. [Subst by S3, I1]
+- **S4a** — Sex as lived embodiment is irregardable according to modality. [Subst by S4, I2]
+- **S5** — (Sex as lived embodiment is unforeseeable according to quantity.) AND (Sex as lived embodiment is unbearable according to quality.) AND (Sex as lived embodiment is absolute according to relation.) AND (Sex as lived embodiment is irregardable according to modality.) [Conj by S1, S2, S3a, S4a]
+- **S6** — ((Sex as lived embodiment is unforeseeable according to quantity.) AND (Sex as lived embodiment is unbearable according to quality.) AND (Sex as lived embodiment is absolute according to relation.) AND (Sex as lived embodiment is irregardable according to modality.)) -> (Sex as lived embodiment is a saturated phenomenon.) [premise]
   - Framework assumption: for the essay's interpretation of Marion, these four conditions jointly suffice for saturation of the same phenomenon.
 - **S7** — Sex as lived embodiment is a saturated phenomenon. [MP by S6, S5]
 
-**Inference check:** PASS. Depends on 13 explicit premises.
+**Inference check:** PASS. Depends on 15 explicit premises.
 
-**Premise dependencies:** QUANTITY: Unforeseeability:Q1, QUANTITY: Unforeseeability:Q2, QUANTITY: Unforeseeability:Q4, QUALITY: Unbearability:K1, QUALITY: Unbearability:K2, QUALITY: Unbearability:K4, RELATION: Absoluteness:R1, RELATION: Absoluteness:R2, RELATION: Absoluteness:R4, MODALITY: Irregardability:M1, MODALITY: Irregardability:M2, MODALITY: Irregardability:M4, SATURATION: Bringing the categories together:S6
+**Premise dependencies:** QUANTITY: Unforeseeability:Q1, QUANTITY: Unforeseeability:Q2, QUANTITY: Unforeseeability:Q4, QUALITY: Unbearability:K1, QUALITY: Unbearability:K2, QUALITY: Unbearability:K4, RELATION: Absoluteness:R1, RELATION: Absoluteness:R2, RELATION: Absoluteness:R4, MODALITY: Irregardability:M1, MODALITY: Irregardability:M2, MODALITY: Irregardability:M4, SATURATION: Bringing the categories together:I1, SATURATION: Bringing the categories together:I2, SATURATION: Bringing the categories together:S6

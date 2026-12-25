@@ -5,6 +5,12 @@
 :: Mizar checks that each thesis follows from its premises.
 :: It does not check that the premises are true.
 :: Step labels (Q1, K1, R1, M1, S1, ...) match the Python version.
+::
+:: The three descriptions the essay moves between are separate terms:
+::  Embodiment()  Sex as lived embodiment
+::  Flesh()       Sex as lived flesh
+::  Subject()     The sexed subject
+:: Mizar treats them as different unless a premise equates them (I1, I2).
 
 environ
 
@@ -17,7 +23,7 @@ begin
 ::      Conceptual anticipation exhausts sex according to quantity.
 ::  PubertyFullyAnticipatable[]:
 ::      Puberty's lived givenness is fully anticipatable.
-::  Unforeseeable[]:
+::  Unforeseeable[Embodiment()]:
 ::      Sex as lived embodiment is unforeseeable according to quantity.
 ::
 ::  Q1  Conceptual assumption: a proposed consequence of exhaustive
@@ -29,15 +35,15 @@ begin
 :: ------------------------------------------------------------------
 
 scheme Quantity { AnticipationExhaustsSex[], PubertyFullyAnticipatable[],
-    Unforeseeable[] }:
-  Unforeseeable[]
+    Embodiment() -> set, Unforeseeable[set] }:
+  Unforeseeable[Embodiment()]
 provided
 Q1: AnticipationExhaustsSex[] implies PubertyFullyAnticipatable[] and
 Q2: not PubertyFullyAnticipatable[] and
-Q4: not AnticipationExhaustsSex[] implies Unforeseeable[]
+Q4: not AnticipationExhaustsSex[] implies Unforeseeable[Embodiment()]
 proof
   Q3: not AnticipationExhaustsSex[] by Q1, Q2;  :: modus tollens
-  thus Q5: Unforeseeable[] by Q4, Q3;  :: modus ponens
+  thus Q5: Unforeseeable[Embodiment()] by Q4, Q3;  :: modus ponens
 end;
 
 :: ------------------------------------------------------------------
@@ -49,7 +55,7 @@ end;
 ::  MeasuringExhaustsShame[]:
 ::      Measuring the bodily event exhausts the lived intensity of shame
 ::      and blushing.
-::  Unbearable[]:
+::  Unbearable[Embodiment()]:
 ::      Sex as lived embodiment is unbearable according to quality.
 ::
 ::  K1  Conceptual assumption about what an exhaustive account would
@@ -62,15 +68,15 @@ end;
 :: ------------------------------------------------------------------
 
 scheme Quality { AccountsExhaustSex[], MeasuringExhaustsShame[],
-    Unbearable[] }:
-  Unbearable[]
+    Embodiment() -> set, Unbearable[set] }:
+  Unbearable[Embodiment()]
 provided
 K1: AccountsExhaustSex[] implies MeasuringExhaustsShame[] and
 K2: not MeasuringExhaustsShame[] and
-K4: not AccountsExhaustSex[] implies Unbearable[]
+K4: not AccountsExhaustSex[] implies Unbearable[Embodiment()]
 proof
   K3: not AccountsExhaustSex[] by K1, K2;  :: modus tollens
-  thus K5: Unbearable[] by K4, K3;  :: modus ponens
+  thus K5: Unbearable[Embodiment()] by K4, K3;  :: modus ponens
 end;
 
 :: ------------------------------------------------------------------
@@ -81,7 +87,7 @@ end;
 ::  RelationsExhaustGivenness[]:
 ::      A complete account of external relations exhausts first-person
 ::      givenness.
-::  Absolute[]:
+::  Absolute[Flesh()]:
 ::      Sex as lived flesh is absolute according to relation.
 ::
 ::  R1  The essay's conditional concerning external relational
@@ -93,15 +99,15 @@ end;
 :: ------------------------------------------------------------------
 
 scheme Relation { RelationsConstituteFlesh[], RelationsExhaustGivenness[],
-    Absolute[] }:
-  Absolute[]
+    Flesh() -> set, Absolute[set] }:
+  Absolute[Flesh()]
 provided
 R1: RelationsConstituteFlesh[] implies RelationsExhaustGivenness[] and
 R2: not RelationsExhaustGivenness[] and
-R4: not RelationsConstituteFlesh[] implies Absolute[]
+R4: not RelationsConstituteFlesh[] implies Absolute[Flesh()]
 proof
   R3: not RelationsConstituteFlesh[] by R1, R2;  :: modus tollens
-  thus R5: Absolute[] by R4, R3;  :: modus ponens
+  thus R5: Absolute[Flesh()] by R4, R3;  :: modus ponens
 end;
 
 :: ------------------------------------------------------------------
@@ -112,7 +118,7 @@ end;
 ::  SubjectWithinGazeConditions[]:
 ::      The sexed subject remains within the observer's conditions of
 ::      intelligibility.
-::  Irregardable[]:
+::  Irregardable[Subject()]:
 ::      The sexed subject is irregardable according to modality.
 ::
 ::  M1  The essay's conditional concerning constitution by the gaze.
@@ -124,61 +130,74 @@ end;
 :: ------------------------------------------------------------------
 
 scheme Modality { GazeConstitutesSubject[], SubjectWithinGazeConditions[],
-    Irregardable[] }:
-  Irregardable[]
+    Subject() -> set, Irregardable[set] }:
+  Irregardable[Subject()]
 provided
 M1: GazeConstitutesSubject[] implies SubjectWithinGazeConditions[] and
 M2: not SubjectWithinGazeConditions[] and
-M4: not GazeConstitutesSubject[] implies Irregardable[]
+M4: not GazeConstitutesSubject[] implies Irregardable[Subject()]
 proof
   M3: not GazeConstitutesSubject[] by M1, M2;  :: modus tollens
-  thus M5: Irregardable[] by M4, M3;  :: modus ponens
+  thus M5: Irregardable[Subject()] by M4, M3;  :: modus ponens
 end;
 
 :: ------------------------------------------------------------------
 :: 5. SATURATION: Bringing the categories together
 ::
-::  Saturated[]:
+::  Saturated[Embodiment()]:
 ::      Sex as lived embodiment is a saturated phenomenon.
 ::
+::  I1  Identity assumption: defend that lived flesh and lived embodiment
+::      name one phenomenon, so that what holds of sex under one
+::      description holds under the other.
+::  I2  Identity assumption: defend that the sexed subject who is
+::      encountered and sex as lived embodiment are one phenomenon, not
+::      a person and an aspect of that person.
 ::  S6  Framework assumption: for the essay's interpretation of Marion,
 ::      these four conditions jointly suffice for saturation of the
 ::      same phenomenon.
 ::
-::  All thirteen premises are listed, so nothing is assumed silently.
+::  All fifteen premises are listed, so nothing is assumed silently.
 :: ------------------------------------------------------------------
 
-scheme Saturation { AnticipationExhaustsSex[], PubertyFullyAnticipatable[],
-    Unforeseeable[],
+scheme Saturation { Embodiment() -> set, Flesh() -> set, Subject() -> set,
+    AnticipationExhaustsSex[], PubertyFullyAnticipatable[],
+    Unforeseeable[set],
     AccountsExhaustSex[], MeasuringExhaustsShame[],
-    Unbearable[],
+    Unbearable[set],
     RelationsConstituteFlesh[], RelationsExhaustGivenness[],
-    Absolute[],
+    Absolute[set],
     GazeConstitutesSubject[], SubjectWithinGazeConditions[],
-    Irregardable[],
-    Saturated[] }:
-  Saturated[]
+    Irregardable[set],
+    Saturated[set] }:
+  Saturated[Embodiment()]
 provided
 Q1: AnticipationExhaustsSex[] implies PubertyFullyAnticipatable[] and
 Q2: not PubertyFullyAnticipatable[] and
-Q4: not AnticipationExhaustsSex[] implies Unforeseeable[] and
+Q4: not AnticipationExhaustsSex[] implies Unforeseeable[Embodiment()] and
 K1: AccountsExhaustSex[] implies MeasuringExhaustsShame[] and
 K2: not MeasuringExhaustsShame[] and
-K4: not AccountsExhaustSex[] implies Unbearable[] and
+K4: not AccountsExhaustSex[] implies Unbearable[Embodiment()] and
 R1: RelationsConstituteFlesh[] implies RelationsExhaustGivenness[] and
 R2: not RelationsExhaustGivenness[] and
-R4: not RelationsConstituteFlesh[] implies Absolute[] and
+R4: not RelationsConstituteFlesh[] implies Absolute[Flesh()] and
 M1: GazeConstitutesSubject[] implies SubjectWithinGazeConditions[] and
 M2: not SubjectWithinGazeConditions[] and
-M4: not GazeConstitutesSubject[] implies Irregardable[] and
-S6: Unforeseeable[] & Unbearable[] & Absolute[] & Irregardable[]
-    implies Saturated[]
+M4: not GazeConstitutesSubject[] implies Irregardable[Subject()] and
+I1: Flesh() = Embodiment() and
+I2: Subject() = Embodiment() and
+S6: Unforeseeable[Embodiment()] & Unbearable[Embodiment()] &
+    Absolute[Embodiment()] & Irregardable[Embodiment()]
+    implies Saturated[Embodiment()]
 proof
-  S1: Unforeseeable[] from Quantity(Q1, Q2, Q4);
-  S2: Unbearable[] from Quality(K1, K2, K4);
-  S3: Absolute[] from Relation(R1, R2, R4);
-  S4: Irregardable[] from Modality(M1, M2, M4);
-  S5: Unforeseeable[] & Unbearable[] & Absolute[] & Irregardable[]
-    by S1, S2, S3, S4;  :: conjunction
-  thus S7: Saturated[] by S6, S5;  :: modus ponens
+  S1: Unforeseeable[Embodiment()] from Quantity(Q1, Q2, Q4);
+  S2: Unbearable[Embodiment()] from Quality(K1, K2, K4);
+  S3: Absolute[Flesh()] from Relation(R1, R2, R4);
+  S4: Irregardable[Subject()] from Modality(M1, M2, M4);
+  S3a: Absolute[Embodiment()] by S3, I1;  :: substitution
+  S4a: Irregardable[Embodiment()] by S4, I2;  :: substitution
+  S5: Unforeseeable[Embodiment()] & Unbearable[Embodiment()] &
+    Absolute[Embodiment()] & Irregardable[Embodiment()]
+    by S1, S2, S3a, S4a;  :: conjunction
+  thus S7: Saturated[Embodiment()] by S6, S5;  :: modus ponens
 end;

@@ -1,13 +1,27 @@
 """Proposed formalization of the essay. Revise premises to match the final text."""
-from proof import And, Implies, Not, Step, Theorem, check_all, report
+from proof import And, Implies, Is, Not, Same, Step, Theorem, check_all, report
 from pathlib import Path
 
-# Each atom is a proposition, not a predicate or a measurement.
-Q = "Sex as lived embodiment is unforeseeable according to quantity."
-K = "Sex as lived embodiment is unbearable according to quality."
-R = "Sex as lived flesh is absolute according to relation."
-M = "The sexed subject is irregardable according to modality."
-SATURATED = "Sex as lived embodiment is a saturated phenomenon."
+# The three descriptions the essay moves between. The checker treats them as
+# different subjects unless a Same premise says otherwise.
+EMBODIMENT = "Sex as lived embodiment"
+FLESH = "Sex as lived flesh"
+SUBJECT = "The sexed subject"
+
+ABSOLUTE = "absolute according to relation"
+IRREGARDABLE = "irregardable according to modality"
+
+# Conclusions expose their subject; all other atoms are whole propositions.
+Q = Is(EMBODIMENT, "unforeseeable according to quantity")
+K = Is(EMBODIMENT, "unbearable according to quality")
+R = Is(FLESH, ABSOLUTE)
+M = Is(SUBJECT, IRREGARDABLE)
+SATURATED = Is(EMBODIMENT, "a saturated phenomenon")
+
+# The same relation and modality claims, restated of lived embodiment.
+R_EMBODIMENT = Is(EMBODIMENT, ABSOLUTE)
+M_EMBODIMENT = Is(EMBODIMENT, IRREGARDABLE)
+FOUR_CONDITIONS = And(Q, K, R_EMBODIMENT, M_EMBODIMENT)
 
 quantity = Theorem("QUANTITY: Unforeseeability", Q, (
     Step("Q1", Implies("Conceptual anticipation exhausts sex according to quantity.",
@@ -66,8 +80,14 @@ saturation = Theorem("SATURATION: Bringing the categories together", SATURATED, 
     Step("S2", K, "theorem", (quality.name,)),
     Step("S3", R, "theorem", (relation.name,)),
     Step("S4", M, "theorem", (modality.name,)),
-    Step("S5", And(Q, K, R, M), "Conj", ("S1", "S2", "S3", "S4")),
-    Step("S6", Implies(And(Q, K, R, M), SATURATED), "premise",
+    Step("I1", Same(FLESH, EMBODIMENT), "premise",
+         note="Identity assumption: defend that lived flesh and lived embodiment name one phenomenon, so that what holds of sex under one description holds under the other."),
+    Step("I2", Same(SUBJECT, EMBODIMENT), "premise",
+         note="Identity assumption: defend that the sexed subject who is encountered and sex as lived embodiment are one phenomenon, not a person and an aspect of that person."),
+    Step("S3a", R_EMBODIMENT, "Subst", ("S3", "I1")),
+    Step("S4a", M_EMBODIMENT, "Subst", ("S4", "I2")),
+    Step("S5", FOUR_CONDITIONS, "Conj", ("S1", "S2", "S3a", "S4a")),
+    Step("S6", Implies(FOUR_CONDITIONS, SATURATED), "premise",
          note="Framework assumption: for the essay's interpretation of Marion, these four conditions jointly suffice for saturation of the same phenomenon."),
     Step("S7", SATURATED, "MP", ("S6", "S5")),
 ))
