@@ -12,12 +12,22 @@ def Implies(p: Formula, q: Formula) -> Formula:
 def And(*parts: Formula) -> Formula:
     return ("and", *parts)
 
+def Is(subject: str, predicate: str) -> Formula:
+    """A claim whose subject the checker can see: subject is predicate."""
+    return ("is", subject, predicate)
+
+def Same(a: str, b: str) -> Formula:
+    """Two descriptions name the same phenomenon."""
+    return ("same", a, b)
+
 def well_formed(f: Formula) -> bool:
     if isinstance(f, str):
         return bool(f.strip())
     if not isinstance(f, tuple) or not f:
         return False
     op, *args = f
+    if op in ("is", "same"):  # arguments are names or predicates, not formulas
+        return len(args) == 2 and all(isinstance(a, str) and a.strip() for a in args)
     return (
         ((op == "not" and len(args) == 1)
          or (op == "implies" and len(args) == 2)
@@ -93,6 +103,17 @@ def check(theorem: Theorem, established: dict[str, Result] | None = None) -> Res
             elif step.rule == "Conj":
                 require(len(refs) >= 2 and step.statement == And(*refs),
                         "conjunction must contain each cited statement in order")
+            elif step.rule == "Subst":
+                # a is F; a and b are the same phenomenon; therefore b is F
+                require(len(refs) == 2, "Subst needs two citations")
+                claim, identity = refs
+                require(claim[0] == "is" and identity[0] == "same",
+                        "Subst needs a subject-predicate claim followed by an identity")
+                _, subject, predicate = claim
+                _, a, b = identity
+                require((subject == a and step.statement == Is(b, predicate))
+                        or (subject == b and step.statement == Is(a, predicate)),
+                        "Subst may only exchange the two subjects named in the identity")
             else:
                 raise ProofError(f"{theorem.name}/{step.label}: unknown rule {step.rule}")
         known[step.label] = step.statement
@@ -112,6 +133,10 @@ def render(f: Formula) -> str:
     if isinstance(f, str):
         return f
     op, *args = f
+    if op == "is":
+        return f"{args[0]} is {args[1]}."
+    if op == "same":
+        return f"{args[0]} is the same phenomenon as {args[1][0].lower() + args[1][1:]}."
     if op == "not":
         return f"NOT ({render(args[0])})"
     if op == "implies":
